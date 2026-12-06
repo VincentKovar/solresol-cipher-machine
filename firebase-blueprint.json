@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User acoustic calibration preferences and display settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rootNote": {
+          "type": "string",
+          "enum": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+        },
+        "a4Freq": {
+          "type": "number",
+          "description": "Reference tuning pitch for A4 in Hz (415-466)."
+        },
+        "noiseGateDb": {
+          "type": "number",
+          "description": "Minimum input threshold in dBFS (-80 to -10)."
+        },
+        "minNoteMs": {
+          "type": "number",
+          "description": "Minimum note duration stability threshold in milliseconds (30-500)."
+        },
+        "wordPauseMs": {
+          "type": "number",
+          "description": "Silence gap duration that separates Solresol words in milliseconds (100-2500)."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "rootNote", "a4Freq", "noiseGateDb", "minNoteMs", "wordPauseMs", "theme", "createdAt", "updatedAt"]
+    },
+    "PuzzleSession": {
+      "title": "PuzzleSession",
+      "description": "Recorded or decoded Solresol puzzle sequence with melodic note events and translation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "puzzleContext": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "isSolved": {
+          "type": "boolean"
+        },
+        "rootNote": {
+          "type": "string",
+          "enum": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+        },
+        "wordPauseMs": {
+          "type": "number"
+        },
+        "syllableSequence": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1200
+        },
+        "englishTranslation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1200
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "patternEvents": {
+          "type": "array",
+          "description": "Encoded melodic note tokens (syllable|note|hz|startMs|durationMs), max 100 items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "puzzleContext", "isSolved", "rootNote", "wordPauseMs", "syllableSequence", "englishTranslation", "notes", "patternEvents", "createdAt", "updatedAt"]
+    },
+    "DictionaryBookmark": {
+      "title": "DictionaryBookmark",
+      "description": "User-saved Solresol word bookmark for quick puzzle reference.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "word", "meaning", "note", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user calibration profile and theme settings, strictly readable and writable by the owning user."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PuzzleSession" },
+      "description": "User-owned puzzle decoding sessions and recorded melodic patterns synced across devices."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/DictionaryBookmark" },
+      "description": "User-owned Solresol dictionary word bookmarks."
+    }
+  }
+}

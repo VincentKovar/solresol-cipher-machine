@@ -1,0 +1,6 @@
+{
+  "name": "Solresol Acoustic Decoder",
+  "description": "Real-time musical note to Solresol phrase listener, melodic pattern recorder, and visual dictionary for puzzle decoding with offline PWA support and cloud sync.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
