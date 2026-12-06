@@ -64,82 +64,20 @@ Then open http://localhost:3000.
 ## Deployment
 
 
-Markdown
-# Solresol Acoustic Decoder
+## Deployment
 
-Real-time musical note to Solresol phrase listener, melodic pattern recorder, and visual dictionary for puzzle decoding with offline PWA support and cross-device cloud sync.
+Every push to `main` is built by GitHub Actions and published to GitHub Pages automatically.
 
-## Features
+## Cloud sync setup (optional)
 
-- **Real-Time Pitch Listener**: Low-latency Web Audio YIN pitch tracking with live waveform/spectrum canvas, movable-Do root transposition (`C`–`B`), A4 reference tuning, and tactile 7-syllable touch/keyboard pads.
-- **Melodic Pattern Lab**: Record fast or complex melodic sequences onto an interactive piano-roll timeline, adjust word-pause segmentation dynamically, remove spurious overtones, and replay at `0.5x`, `0.75x`, or `1.0x` speed.
-- **Visual Solresol Dictionary**: Searchable dictionary by English meaning, Solresol syllables, or numeric cipher (`1`–`7`) with stenographic glyphs, musical staff notation, reversal antonyms, and audio playback.
-- **Offline-First PWA & Cloud Sync**: Works offline via Service Worker caching and local storage, with optional Google Sign-In and Firestore persistence to sync puzzle sessions, calibration settings, and bookmarks across devices.
+The app works fully offline without Firebase. To turn on Google Sign-In and cloud sync with your own Firebase project:
 
----
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/) and register a Web App.
+2. Put your own values in `firebase-applet-config.json`. The API key in this repo is a placeholder.
+3. In Authentication, enable the Google provider and add your site's domain to the authorized domains.
+4. Create a Firestore database and deploy the included `firestore.rules`.
 
-## Local Setup & Installation
-
-### Prerequisites
-
-- **Node.js** `v20+` and **npm**
-- A **Firebase** project (optional — required only if you want cross-device Cloud Sync; local offline mode works without Firebase)
-
-### 1. Clone and Install Dependencies
-
-```bash
-git clone <your-repository-url>
-cd <your-repository-directory>
-npm install
-2. Configure Firebase (for Cloud Sync)
-The Firebase API key in firebase-applet-config.json has been replaced with a placeholder. To enable Google Sign-In and Firestore cloud sync with your own Firebase project:
-Create a project in the Firebase Console.
-Register a Web App in Project Settings and copy your Firebase configuration values.
-Update firebase-applet-config.json in the project root with your credentials:
-JSON
-{
-  "projectId": "YOUR_PROJECT_ID",
-  "appId": "YOUR_APP_ID",
-  "apiKey": "YOUR_FIREBASE_WEB_API_KEY",
-  "authDomain": "YOUR_PROJECT_ID.firebaseapp.com",
-  "firestoreDatabaseId": "(default)",
-  "storageBucket": "YOUR_PROJECT_ID.firebasestorage.app",
-  "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
-  "measurementId": "",
-  "oAuthClientId": "",
-  "recaptchaSiteKey": ""
-}
-Note: If you use a named Firestore database instead of the default database, set "firestoreDatabaseId" to that database's ID.
-In the Firebase Console:
-Go to Authentication → Sign-in method and enable the Google provider.
-Under Authentication → Settings → Authorized domains, make sure localhost (and your production domain, if deployed) is listed.
-Go to Firestore Database and create your database.
-Deploy the included security rules (firestore.rules) using the Firebase CLI:
-Bash
-npm install -g firebase-tools
-firebase login
-firebase use YOUR_PROJECT_ID
-firebase deploy --only firestore:rules
-(Optional) If you configure environment variables locally, copy .env.example to .env:
-Bash
-cp .env.example .env
-3. Run the Development Server
-Bash
-npm run dev
-Open http://localhost:3000 in your browser.
-Microphone & PWA Note: Browser microphone access and Service Worker offline caching require a secure context (https:// or http://localhost). When testing on a mobile device over your local network, serve the app over HTTPS.
-4. Build for Production
-Bash
-npm run lint
-npm run build
-npm run preview
-Security Rules & Verification
-Lint the Firestore security rules after any changes:
-Bash
-npx eslint firestore.rules
-Review firestore.rules and firebase-blueprint.json before deploying publicly to confirm access rules match your project requirements.
-Code
-
+Microphone access and offline caching need a secure connection (`https://` or `http://localhost`).
 
 ## Author
 
