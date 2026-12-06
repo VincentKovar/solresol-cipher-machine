@@ -1,5 +1,4 @@
-<img width="1027" height="850" alt="screenshot-listening" src="https://github.com/user-attachments/assets/0ac3aecd-e1c8-49b5-827a-bb0b5eeaca74" />
-<img width="1027" height="850" alt="screenshot-listening" src="https://github.com/user-attachments/assets/7b3c554a-70d9-4225-839f-b0ef4ee4bff2" />
+
 <div align="center">
 
 # 🎵 Solresol Acoustic Decoder
