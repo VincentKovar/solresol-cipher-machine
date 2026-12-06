@@ -31,9 +31,20 @@ That makes it a perfect fit for puzzles, ciphers and alternate reality games. Th
 
 ## Screenshots
 
-| Listening | Recording a pattern | Dictionary |
-|:---:|:---:|:---:|
-| ![Listening](docs/screenshot-listening.png) | ![Recording](docs/screenshot-recording.png) | ![Dictionary](docs/screenshot-dictionary.png) |
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><b>Listening</b></td>
+    <td align="center"><b>Recording a pattern</b></td>
+    <td align="center"><b>Dictionary</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshot-listening.png" width="280" alt="Listening view"></td>
+    <td><img src="docs/screenshot-recording.png" width="280" alt="Recording view"></td>
+    <td><img src="docs/screenshot-dictionary.png" width="280" alt="Dictionary view"></td>
+  </tr>
+</table>
 
 ## How to use it
 
