@@ -63,9 +63,6 @@ Then open http://localhost:3000.
 
 ## Deployment
 
-
-## Deployment
-
 Every push to `main` is built by GitHub Actions and published to GitHub Pages automatically.
 
 ## Cloud sync setup (optional)
